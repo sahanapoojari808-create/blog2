@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inkwell — Stories Worth Reading</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b12;
+  --surface: #0e1420;
+  --surface2: #151c2e;
+  --surface3: #1d2640;
+  --border: #1e2a42;
+  --border2: #2a3a58;
+  --text: #eef2ff;
+  --text2: #8fa3c8;
+  --text3: #4a5f82;
+  --accent: #6c8fff;
+  --accent2: #a78bfa;
+  --accent3: #38bdf8;
+  --gold: #f59e0b;
+  --rose: #fb7185;
+  --green: #34d399;
+  --ember: #ff6b35;
+  --glow-blue: rgba(108,143,255,0.15);
+  --glow-purple: rgba(167,139,250,0.12);
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow2: 0 20px 60px rgba(0,0,0,0.7);
+  --nav-bg: rgba(8,11,18,0.85);
+  --gradient-hero: linear-gradient(135deg, #080b12 0%, #0d1428 50%, #091020 100%);
+}
+
+[data-theme="light"] {
+  --bg: #f5f7ff;
+  --surface: #ffffff;
+  --surface2: #eef0fb;
+  --surface3: #e4e7f5;
+  --border: #d8ddf0;
+  --border2: #c4cbea;
+  --text: #0f1629;
+  --text2: #3d4d72;
+  --text3: #8a96b8;
+  --accent: #e1f54c;
+  --accent2: #7c3aed;
+  --accent3: #0284c7;
+  --gold: #d97706;
+  --rose: #e11d48;
+  --green: #059669;
+  --ember: #ea580c;
+  --glow-blue: rgba(174, 198, 20, 0.08);
+  --glow-purple: rgba(124,58,237,0.07);
+  --shadow: 0 8px 32px rgba(15,22,41,0.1);
+  --shadow2: 0 20px 60px rgba(15,22,41,0.15);
+  --nav-bg: rgba(245,247,255,0.9);
+  --gradient-hero: linear-gradient(135deg, #f0f3ff 0%, #eef0fb 50%, #f5f7ff 100%);
+}
+
+
+.logo-em { font-style: italic; }
+.logo-plain { -webkit-text-fill-color: var(--accent); font-style: normal; }
+
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border2); background: var(--surface2);
+  color: var(--text2); font-size: 1.05rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.theme-toggle:hover { background: var(--surface3); border-color: var(--accent); color: var(--text); }
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+
+/* noise texture overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* PAGES */
+.page{display:none;animation:pageIn 0.45s cubic-bezier(.22,1,.36,1);}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+/* ═══ NAV ═══ */
+nav{
+  position:sticky;top:0;z-index:900;
+  background:var(--nav-bg);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:66px;
+}
+.nav-logo{
+  font-family:'DM Serif Display',serif;
+  font-size:1.65rem;font-weight:400;font-style:italic;
+  cursor:pointer;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,var(--text),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-logo span{-webkit-text-fill-color:var(--accent);font-style:normal;}
+.nav-links{display:flex;gap:2px;list-style:none;}
+.nav-links a{
+  padding:7px 13px;border-radius:8px;
+  font-size:0.81rem;font-weight:500;letter-spacing:0.2px;
+  color:var(--text2);text-decoration:none;cursor:pointer;
+  transition:all 0.2s;
+}
+.nav-links a:hover{color:var(--text);background:var(--surface2);}
+.nav-links a.active{color:var(--accent);background:rgba(108,143,255,0.1);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-search-btn{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text2);padding:7px 15px;border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:0.79rem;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:all 0.2s;
+}
+.nav-search-btn:hover{border-color:var(--border2);color:var(--text);}
+.nav-subscribe{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;padding:8px 20px;border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:0.81rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;letter-spacing:0.2px;
+}
+.nav-subscribe:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 4px 20px rgba(108,143,255,0.35);}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;}
+
+/* ═══ HERO ═══ */
+.hero{
+  display:grid;grid-template-columns:1.1fr 0.9fr;
+  min-height:90vh;position:relative;
+  background:var(--gradient-hero);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 50%, rgba(108,143,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 20%, rgba(167,139,250,0.07) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 64px;position:relative;z-index:2;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:28px;
+}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.7);}}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,5.5vw,5.5rem);
+  font-weight:900;line-height:0.98;
+  letter-spacing:-3px;margin-bottom:28px;
+}
+.hero-title .line1{display:block;}
+.hero-title .line2{display:block;font-style:italic;color:var(--text2);font-weight:400;letter-spacing:-1px;}
+.hero-title .line3{
+  display:block;
+  background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200% 200%;
+  animation:gradshift 4s ease infinite;
+}
+@keyframes gradshift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.hero-desc{font-size:1rem;color:var(--text2);line-height:1.8;max-width:420px;margin-bottom:40px;font-weight:300;}
+.hero-cta{display:flex;gap:12px;align-items:center;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;padding:12px 28px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:0.87rem;font-weight:600;
+  cursor:pointer;transition:all 0.25s;letter-spacing:0.2px;
+  box-shadow:0 4px 24px rgba(108,143,255,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(108,143,255,0.45);}
+.btn-secondary{
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border2);padding:12px 24px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:0.87rem;font-weight:500;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{display:flex;gap:36px;margin-top:52px;padding-top:40px;border-top:1px solid var(--border);}
+.hero-stat-num{
+  font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;
+  display:block;line-height:1;
+  background:linear-gradient(135deg,var(--text),var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-stat-label{font-size:0.7rem;color:var(--text3);letter-spacing:0.5px;margin-top:5px;font-weight:400;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-featured-card{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;}
+.hero-featured-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;transition:transform 8s ease;}
+.hero-featured-card:hover img{transform:scale(1.04);}
+.hero-card-overlay{
+  position:relative;z-index:2;padding:36px;
+  background:linear-gradient(to top,rgba(8,11,18,0.98) 0%,rgba(8,11,18,0.65) 55%,transparent 100%);
+}
+.h-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:0.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 12px;border-radius:6px;margin-bottom:14px;
+}
+.h-cat{font-size:0.67rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.h-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.65rem;font-weight:700;line-height:1.22;
+  margin-bottom:18px;color:var(--text);
+  transition:color 0.2s;
+}
+.h-title:hover{color:var(--accent);}
+.h-meta{display:flex;align-items:center;gap:10px;font-size:0.77rem;color:rgba(238,242,255,0.55);}
+.h-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(108,143,255,0.3);}
+
+/* TICKER */
+.ticker-wrap{
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+  overflow:hidden;padding:10px 0;
+}
+.ticker-inner{display:flex;gap:0;animation:ticker 45s linear infinite;white-space:nowrap;width:max-content;}
+.ticker-inner:hover{animation-play-state:paused;}
+.ticker-item{
+  padding:0 30px;font-size:0.72rem;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;color:#fff;
+  display:flex;align-items:center;gap:14px;
+}
+.ticker-item::after{content:'✦';opacity:0.6;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* CAT STRIP */
+.cat-strip{
+  display:flex;padding:0 48px;
+  border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;
+  background:var(--surface);
+}
+.cat-strip::-webkit-scrollbar{display:none;}
+.cat-btn{
+  padding:16px 18px;font-size:0.79rem;font-weight:500;
+  letter-spacing:0.2px;border:none;background:none;
+  color:var(--text3);cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:all 0.2s;
+}
+.cat-btn:hover{color:var(--text2);}
+.cat-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* SECTIONS */
+.section{padding:64px 48px;}
+.section-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:36px;}
+.section-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;letter-spacing:-0.5px;}
+.section-title span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.see-all{font-size:0.78rem;font-weight:600;color:var(--accent);cursor:pointer;display:flex;align-items:center;gap:6px;transition:gap 0.2s;}
+.see-all:hover{gap:12px;}
+
+/* GRIDS */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+
+/* ARTICLE CARD */
+.acard{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  transition:all 0.3s cubic-bezier(.22,1,.36,1);cursor:pointer;
+  position:relative;
+}
+.acard::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--glow-blue),var(--glow-purple));
+  opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:1;border-radius:16px;
+}
+.acard:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:var(--shadow);}
+.acard:hover::before{opacity:1;}
+.acard:hover .acard-img img{transform:scale(1.08);}
+.acard-img{height:195px;overflow:hidden;background:var(--surface2);position:relative;}
+.acard-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.acard-cat-badge{
+  position:absolute;top:12px;left:12px;z-index:2;
+  font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:4px 10px;border-radius:6px;
+}
+.acard-body{padding:20px;position:relative;z-index:2;}
+.acard-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.12rem;font-weight:700;line-height:1.35;
+  margin-bottom:9px;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.acard-excerpt{
+  font-size:0.82rem;color:var(--text2);line-height:1.68;
+  margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  font-weight:300;
+}
+.acard-foot{display:flex;align-items:center;justify-content:space-between;}
+.acard-author{display:flex;align-items:center;gap:8px;font-size:0.74rem;color:var(--text2);}
+.acard-author img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border2);}
+.acard-rt{font-size:0.7rem;color:var(--text3);display:flex;align-items:center;gap:4px;}
+
+/* BIG CARD */
+.big-card{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  transition:all 0.3s;cursor:pointer;margin-bottom:28px;
+}
+.big-card:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.big-card:hover .bc-img img{transform:scale(1.05);}
+.bc-img{position:relative;overflow:hidden;min-height:280px;}
+.bc-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.bc-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(108,143,255,0.15),transparent);
+}
+.bc-body{padding:36px 32px;display:flex;flex-direction:column;justify-content:center;}
+.bc-tag{
+  font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.bc-tag::before{content:'';width:16px;height:1.5px;background:var(--accent);}
+.bc-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;line-height:1.22;margin-bottom:14px;}
+.bc-excerpt{font-size:0.86rem;color:var(--text2);line-height:1.72;margin-bottom:22px;font-weight:300;}
+.bc-meta{display:flex;align-items:center;gap:12px;font-size:0.74rem;color:var(--text3);}
+.bc-meta img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border2);}
+
+/* ═══ NEW: MAGAZINE LAYOUT ROW ═══ */
+.mag-row{
+  display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-bottom:22px;
+}
+.mag-main{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;cursor:pointer;
+  transition:all 0.3s;display:grid;grid-template-rows:1fr auto;
+}
+.mag-main:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.mag-main:hover .mag-img img{transform:scale(1.05);}
+.mag-img{height:280px;overflow:hidden;position:relative;}
+.mag-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.mag-body{padding:24px;}
+.mag-body .acard-title{font-size:1.4rem;-webkit-line-clamp:3;}
+.mag-side{display:flex;flex-direction:column;gap:12px;}
+.mini-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  display:flex;gap:0;transition:all 0.25s;
+  flex-direction:column;flex:1;
+}
+.mini-card:hover{border-color:var(--border2);transform:translateX(3px);}
+.mini-card-img{height:100px;overflow:hidden;}
+.mini-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.mini-card:hover .mini-card-img img{transform:scale(1.08);}
+.mini-card-body{padding:14px;}
+.mini-card-title{
+  font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;
+  line-height:1.35;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.mini-card-meta{font-size:0.68rem;color:var(--text3);margin-top:6px;}
+
+/* ═══ NEWSLETTER ═══ */
+.nl-section{
+  margin:0 48px 64px;border-radius:24px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#080e24 0%,#0d1535 40%,#0a0e20 100%);
+  border:1px solid var(--border2);
+}
+[data-theme="light"] .nl-section{
+  background:linear-gradient(135deg,#f0f3ff 0%,#ede9fb 40%,#f5f7ff 100%);
+  border:1px solid var(--border2);
+}
+.nl-section::before{
+  content:'';position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(108,143,255,0.12),transparent 70%);
+  top:-200px;left:-200px;pointer-events:none;
+}
+.nl-grid{display:grid;grid-template-columns:1fr 1fr;min-height:320px;}
+.nl-left{padding:56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.nl-tag{font-size:0.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.nl-tag::before{content:'';width:18px;height:1.5px;background:var(--accent);}
+.nl-title{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:700;line-height:1.12;margin-bottom:12px;}
+.nl-title em{font-style:italic;color:var(--accent2);}
+.nl-desc{font-size:0.87rem;color:var(--text2);line-height:1.72;margin-bottom:28px;font-weight:300;}
+.nl-form{display:flex;gap:10px;}
+.nl-input{
+  flex:1;padding:12px 18px;border-radius:10px;
+  border:1px solid var(--border2);background:rgba(255,255,255,0.04);
+  color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.875rem;outline:none;
+  transition:border-color 0.2s;
+}
+.nl-input::placeholder{color:var(--text3);}
+.nl-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,143,255,0.12);}
+.nl-right{position:relative;display:flex;align-items:center;justify-content:center;padding:40px;}
+.nl-right::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(108,143,255,0.08),rgba(167,139,250,0.08));
+  border-left:1px solid var(--border);
+}
+.nl-quote{position:relative;z-index:2;text-align:center;}
+.nl-quote blockquote{
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;
+  line-height:1.45;color:var(--text);margin-bottom:14px;
+}
+.nl-quote cite{font-size:0.75rem;color:var(--gold);font-weight:600;letter-spacing:0.5px;}
+
+/* ═══ BLOG PAGE ═══ */
+.blog-hd{
+  padding:80px 48px 52px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(108,143,255,0.08) 0%,transparent 60%);
+  border-bottom:1px solid var(--border);text-align:center;
+}
+.blog-hd h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;letter-spacing:-2px;margin-bottom:12px;}
+.blog-hd h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.blog-hd p{color:var(--text2);font-size:0.92rem;margin-bottom:32px;font-weight:300;}
+.search-wrap{max-width:520px;margin:0 auto;position:relative;}
+.search-wrap input{
+  width:100%;padding:13px 50px 13px 20px;
+  border-radius:12px;border:1px solid var(--border2);
+  background:var(--surface);color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,143,255,0.12);}
+.search-wrap input::placeholder{color:var(--text3);}
+.search-wrap .s-icon{position:absolute;right:17px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:1rem;}
+.filter-row{
+  padding:14px 48px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);background:var(--surface);
+}
+.filter-chip{
+  padding:6px 15px;border-radius:100px;
+  border:1px solid var(--border2);background:none;
+  color:var(--text2);font-family:'DM Sans',sans-serif;font-size:0.77rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.filter-chip:hover{border-color:var(--text2);color:var(--text);}
+.filter-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.blog-main{padding:46px 48px;}
+.blog-layout{display:grid;grid-template-columns:1fr 330px;gap:40px;}
+.no-results{text-align:center;padding:60px;color:var(--text2);}
+
+/* SIDEBAR */
+.sidebar-widget{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:22px;}
+.sw-title{
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.sw-title::before{content:'';width:3px;height:14px;background:linear-gradient(to bottom,var(--accent),var(--accent2));border-radius:2px;}
+.trending-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.trending-item:last-child{border-bottom:none;}
+.trending-item:hover .tr-title{color:var(--accent);}
+.tr-num{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--border2);line-height:1;flex-shrink:0;width:26px;}
+.tr-title{font-size:0.81rem;font-weight:500;line-height:1.4;color:var(--text);transition:color 0.2s;}
+.tr-meta{font-size:0.68rem;color:var(--text3);margin-top:4px;}
+.topic-cloud{display:flex;flex-wrap:wrap;gap:7px;}
+.topic-tag{padding:5px 12px;border-radius:100px;border:1px solid var(--border2);font-size:0.73rem;color:var(--text2);cursor:pointer;transition:all 0.2s;}
+.topic-tag:hover{background:rgba(108,143,255,0.08);border-color:var(--accent);color:var(--accent);}
+.mini-author-item{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.mini-author-item:last-child{border-bottom:none;}
+.mini-author-item:hover .ma-name{color:var(--accent);}
+.ma-photo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--border2);flex-shrink:0;}
+.ma-name{font-size:0.83rem;font-weight:600;color:var(--text);transition:color 0.2s;}
+.ma-role{font-size:0.7rem;color:var(--text3);}
+.ma-count{font-size:0.68rem;color:var(--accent);margin-left:auto;font-weight:600;}
+
+/* ═══ ARTICLE PAGE ═══ */
+.reading-progress{position:fixed;top:66px;left:0;right:0;height:2px;background:var(--surface2);z-index:899;}
+.reading-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));width:0%;transition:width 0.1s;}
+.art-hero{height:540px;position:relative;overflow:hidden;background:var(--surface);}
+.art-hero img{width:100%;height:100%;object-fit:cover;opacity:0.35;}
+.art-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,11,18,0.98) 0%,rgba(8,11,18,0.5) 50%,rgba(8,11,18,0.2) 100%);}
+.art-hero-content{position:absolute;bottom:0;left:0;right:0;max-width:800px;margin:0 auto;padding:0 40px 56px;}
+.art-cat-badge{display:inline-flex;align-items:center;gap:6px;font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.art-cat-badge::before{content:'';width:14px;height:1.5px;background:var(--gold);}
+.art-h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3.2rem);font-weight:700;line-height:1.12;letter-spacing:-1px;margin-bottom:22px;}
+.art-meta{display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:0.78rem;color:rgba(238,242,255,0.55);}
+.art-author-chip{display:flex;align-items:center;gap:9px;cursor:pointer;}
+.art-author-chip:hover .art-aname{color:var(--accent);}
+.art-aimg{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(108,143,255,0.3);}
+.art-aname{font-size:0.82rem;font-weight:600;color:var(--text);transition:color 0.2s;}
+.art-layout{display:grid;grid-template-columns:1fr 290px;gap:48px;max-width:1080px;margin:0 auto;padding:56px 48px;}
+.art-body p{font-size:1.04rem;line-height:1.92;color:var(--text2);margin-bottom:22px;font-weight:300;}
+.art-body h2{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;margin:42px 0 16px;color:var(--text);letter-spacing:-0.3px;}
+.art-body h3{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;margin:30px 0 12px;color:var(--text);}
+.art-body blockquote{
+  border-left:2px solid var(--accent2);
+  margin:36px 0;padding:22px 26px;
+  background:linear-gradient(90deg,rgba(108,143,255,0.06),transparent);
+  border-radius:0 12px 12px 0;
+  font-family:'Playfair Display',serif;font-size:1.25rem;font-style:italic;
+  line-height:1.58;color:var(--text);
+}
+.art-body ul{margin:0 0 22px 22px;color:var(--text2);}
+.art-body ul li{margin-bottom:8px;font-size:0.98rem;line-height:1.78;font-weight:300;}
+.art-tags{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0;}
+.art-tag{padding:5px 13px;border-radius:100px;border:1px solid var(--border2);font-size:0.73rem;color:var(--text2);cursor:pointer;transition:all 0.2s;}
+.art-tag:hover{border-color:var(--accent);color:var(--accent);}
+.share-row{display:flex;align-items:center;gap:9px;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:8px 0 38px;}
+.share-label{font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-right:4px;}
+.share-btn{
+  padding:7px 14px;border-radius:8px;
+  border:1px solid var(--border2);background:none;
+  color:var(--text2);font-family:'DM Sans',sans-serif;font-size:0.76rem;
+  cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;
+}
+.share-btn:hover{background:var(--surface2);color:var(--text);}
+.author-card-art{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:30px;margin-bottom:38px;
+  display:flex;gap:22px;
+  background:linear-gradient(135deg,var(--surface),var(--surface2));
+}
+.ac-photo{width:80px;height:80px;border-radius:50%;object-fit:cover;flex-shrink:0;border:3px solid var(--border2);}
+.ac-info h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:4px;}
+.ac-role{font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:9px;}
+.ac-bio{font-size:0.81rem;color:var(--text2);line-height:1.65;font-weight:300;}
+.ac-follow{margin-top:13px;padding:7px 16px;border-radius:8px;border:1px solid var(--border2);background:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:0.76rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.ac-follow:hover{background:var(--surface3);color:var(--text);}
+.art-sticky{position:sticky;top:90px;}
+.related-mini{padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:11px;align-items:flex-start;}
+.related-mini:last-child{border-bottom:none;}
+.related-mini:hover .rm-title{color:var(--accent);}
+.rm-img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex-shrink:0;}
+.rm-title{font-size:0.8rem;font-weight:500;line-height:1.4;color:var(--text);transition:color 0.2s;}
+.rm-cat{font-size:0.65rem;color:var(--text3);margin-bottom:4px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* ═══ CATEGORIES ═══ */
+.cats-hd{padding:80px 48px 56px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(108,143,255,0.07) 0%,transparent 60%);border-bottom:1px solid var(--border);}
+.cats-hd h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,4rem);font-weight:900;letter-spacing:-2px;margin-bottom:10px;}
+.cats-hd p{color:var(--text2);font-size:0.92rem;font-weight:300;}
+.cats-grid{padding:56px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.cat-big-card{
+  border-radius:20px;overflow:hidden;cursor:pointer;
+  transition:all 0.3s;border:1px solid var(--border);
+  position:relative;min-height:220px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.cat-big-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.cat-big-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.cat-big-card:hover img{transform:scale(1.06);}
+.cat-bg-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,11,18,0.95) 0%,rgba(8,11,18,0.3) 100%);}
+.cat-card-body{position:relative;z-index:2;padding:26px;}
+.cat-card-icon{font-size:1.9rem;margin-bottom:9px;display:block;}
+.cat-card-name{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;margin-bottom:6px;}
+.cat-card-desc{font-size:0.8rem;color:var(--text2);line-height:1.55;margin-bottom:12px;font-weight:300;}
+.cat-card-count{display:inline-flex;align-items:center;gap:6px;font-size:0.7rem;font-weight:600;letter-spacing:0.5px;padding:4px 11px;border-radius:100px;background:rgba(108,143,255,0.12);color:var(--accent);border:1px solid rgba(108,143,255,0.2);}
+
+/* ═══ AUTHORS ═══ */
+.authors-hd{padding:80px 48px 56px;border-bottom:1px solid var(--border);text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,0.07) 0%,transparent 60%);}
+.authors-hd h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,4rem);font-weight:900;letter-spacing:-2px;margin-bottom:10px;}
+.authors-hd p{color:var(--text2);font-weight:300;}
+.authors-grid{padding:56px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;}
+.author-profile-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.author-profile-card:hover{transform:translateY(-5px);border-color:var(--border2);box-shadow:var(--shadow);}
+.apc-banner{height:75px;position:relative;overflow:hidden;}
+.apc-banner img{width:100%;height:100%;object-fit:cover;opacity:0.35;}
+.apc-body{padding:0 22px 26px;}
+.apc-photo-wrap{margin-top:-26px;margin-bottom:12px;}
+.apc-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);}
+.apc-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:3px;}
+.apc-role{font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:9px;}
+.apc-bio{font-size:0.8rem;color:var(--text2);line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:300;}
+.apc-stats{display:flex;gap:18px;}
+.apc-stat{text-align:center;}
+.apc-stat-n{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--gold);}
+.apc-stat-l{font-size:0.62rem;color:var(--text3);letter-spacing:0.5px;}
+.view-profile-btn{width:100%;margin-top:14px;padding:8px;border-radius:8px;border:1px solid var(--border2);background:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.view-profile-btn:hover{background:var(--surface2);color:var(--text);}
+
+/* AUTHOR PROFILE */
+.apr-hero{background:var(--surface);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.apr-banner{height:220px;position:relative;}
+.apr-banner img{width:100%;height:100%;object-fit:cover;opacity:0.2;}
+.apr-banner-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,var(--surface) 100%);}
+.apr-info{max-width:880px;margin:0 auto;padding:0 48px 44px;position:relative;margin-top:-70px;display:flex;gap:26px;align-items:flex-end;}
+.apr-photo{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--surface);flex-shrink:0;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.apr-details{flex:1;}
+.apr-name{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;letter-spacing:-1px;line-height:1;}
+.apr-role{font-size:0.74rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:8px 0 11px;}
+.apr-bio{font-size:0.88rem;color:var(--text2);line-height:1.72;max-width:560px;font-weight:300;}
+.apr-stats{display:flex;gap:28px;margin-top:18px;}
+.apr-stat-n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold);}
+.apr-stat-l{font-size:0.68rem;color:var(--text3);letter-spacing:0.5px;margin-top:2px;}
+.apr-socials{display:flex;gap:9px;margin-top:18px;}
+.apr-social{padding:7px 14px;border-radius:8px;border:1px solid var(--border2);background:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:0.76rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.apr-social:hover{background:var(--surface2);color:var(--text);}
+.follow-btn{padding:8px 20px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.follow-btn:hover{opacity:0.9;transform:translateY(-1px);}
+
+/* ═══ ABOUT ═══ */
+.about-hero-section{display:grid;grid-template-columns:1.1fr 0.9fr;min-height:68vh;}
+.about-left{padding:88px 60px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 20% 60%,rgba(108,143,255,0.05) 0%,transparent 60%);}
+.about-label{font-size:0.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.about-label::before{content:'';width:18px;height:1.5px;background:var(--accent);}
+.about-h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4.5vw,3.8rem);font-weight:900;line-height:1.08;letter-spacing:-2px;margin-bottom:26px;}
+.about-h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.about-p{font-size:0.93rem;color:var(--text2);line-height:1.82;margin-bottom:14px;font-weight:300;}
+.about-right{background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.about-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.12;}
+.about-right-content{position:relative;z-index:2;padding:56px;}
+.about-bq{font-family:'Playfair Display',serif;font-size:1.9rem;font-style:italic;line-height:1.38;color:var(--text);margin-bottom:14px;}
+.about-cite{font-size:0.78rem;color:var(--gold);font-weight:600;letter-spacing:0.5px;}
+.about-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.about-num-item{padding:38px 28px;background:var(--bg);text-align:center;}
+.about-num-val{font-family:'Playfair Display',serif;font-size:2.7rem;font-weight:700;background:linear-gradient(135deg,var(--text),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.about-num-label{font-size:0.72rem;color:var(--text3);letter-spacing:0.5px;margin-top:5px;}
+.values-section{padding:80px 48px;background:var(--surface);}
+.values-section h2{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;text-align:center;letter-spacing:-1px;margin-bottom:11px;}
+.values-sub{text-align:center;color:var(--text2);margin-bottom:46px;font-size:0.88rem;font-weight:300;}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;}
+.value-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:30px;transition:all 0.3s;}
+.value-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.v-icon{font-size:1.9rem;margin-bottom:14px;display:block;}
+.value-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:9px;}
+.value-card p{font-size:0.81rem;color:var(--text2);line-height:1.65;font-weight:300;}
+.team-section{padding:80px 48px;}
+.team-section h2{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;text-align:center;letter-spacing:-1px;margin-bottom:46px;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;}
+.team-card{text-align:center;cursor:pointer;padding:24px;border-radius:16px;border:1px solid transparent;transition:all 0.2s;}
+.team-card:hover{border-color:var(--border);background:var(--surface);}
+.team-card:hover .tc-name{color:var(--accent);}
+.tc-photo{width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:3px solid var(--border2);transition:border-color 0.2s;}
+.team-card:hover .tc-photo{border-color:var(--accent);}
+.tc-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:3px;transition:color 0.2s;}
+.tc-role{font-size:0.68rem;color:var(--accent);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:7px;}
+.tc-bio{font-size:0.75rem;color:var(--text3);line-height:1.55;font-weight:300;}
+
+/* ═══ CONTACT ═══ */
+.contact-split{display:grid;grid-template-columns:0.8fr 1.2fr;min-height:90vh;}
+.contact-left{
+  background:linear-gradient(160deg,#080f28,#080b18);
+  padding:78px 52px;display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid var(--border);position:relative;overflow:hidden;
+}
+.contact-left::before{content:'';position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(108,143,255,0.1),transparent);top:-100px;right:-100px;}
+.contact-left h1{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;letter-spacing:-1px;line-height:1.1;margin-bottom:14px;}
+.contact-left h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.contact-left>p{font-size:0.88rem;color:var(--text2);line-height:1.78;margin-bottom:44px;font-weight:300;}
+.ci-item{display:flex;gap:14px;margin-bottom:24px;}
+.ci-icon-wrap{width:42px;height:42px;border-radius:10px;background:rgba(108,143,255,0.08);border:1px solid rgba(108,143,255,0.18);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ci-label{font-size:0.67rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:3px;}
+.ci-val{font-size:0.82rem;color:var(--text2);line-height:1.5;font-weight:300;}
+.contact-right{padding:78px 52px;background:var(--bg);}
+.contact-right h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;letter-spacing:-0.5px;margin-bottom:30px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:7px;}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:12px 15px;border-radius:10px;
+  border:1px solid var(--border2);background:var(--surface);
+  color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.86rem;
+  outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,143,255,0.1);}
+.fg select option{background:var(--surface);}
+.fg textarea{resize:vertical;min-height:120px;}
+.submit-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;padding:13px 34px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;
+  cursor:pointer;transition:all 0.25s;letter-spacing:0.2px;
+  box-shadow:0 4px 20px rgba(108,143,255,0.25);
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(108,143,255,0.4);}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:60px 48px 28px;}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:36px;margin-bottom:52px;}
+.ft-brand h2{
+  font-family:'DM Serif Display',serif;font-size:1.9rem;font-style:italic;
+  margin-bottom:11px;
+  background:linear-gradient(135deg,var(--text),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.ft-brand p{font-size:0.8rem;color:var(--text3);line-height:1.7;max-width:250px;margin-bottom:18px;font-weight:300;}
+.ft-socials{display:flex;gap:7px;}
+.ft-social{width:34px;height:34px;border-radius:8px;border:1px solid var(--border2);background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.85rem;transition:all 0.2s;color:var(--text2);}
+.ft-social:hover{background:var(--surface2);border-color:var(--border2);color:var(--text);}
+.ft-col h4{font-size:0.67rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.ft-col ul{list-style:none;}
+.ft-col li{margin-bottom:8px;}
+.ft-col a{font-size:0.8rem;color:var(--text3);cursor:pointer;transition:color 0.2s;font-weight:300;}
+.ft-col a:hover{color:var(--text);}
+.ft-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:0.73rem;color:var(--text3);}
+
+/* ═══ TOAST ═══ */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--surface2);color:var(--text);
+  padding:12px 18px;border-radius:12px;
+  font-size:0.83rem;font-weight:500;
+  border:1px solid var(--border2);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  transform:translateY(70px);opacity:0;
+  transition:all 0.35s cubic-bezier(.22,1,.36,1);
+  display:flex;align-items:center;gap:9px;max-width:300px;
+}
+.toast.show{transform:none;opacity:1;}
+.toast.success{border-left:3px solid var(--green);}
+.toast.error{border-left:3px solid var(--rose);}
+
+/* CAT COLORS */
+.cat-tech{background:rgba(56,189,248,0.12);color:#38bdf8;}
+.cat-culture{background:rgba(251,146,60,0.12);color:#fb923c;}
+.cat-design{background:rgba(167,139,250,0.15);color:#a78bfa;}
+.cat-science{background:rgba(52,211,153,0.12);color:#34d399;}
+.cat-business{background:rgba(251,113,133,0.12);color:#fb7185;}
+.cat-travel{background:rgba(245,158,11,0.12);color:#f59e0b;}
+.cat-wellness{background:rgba(232,121,249,0.12);color:#e879f9;}
+.cat-food{background:rgba(134,239,172,0.12);color:#86efac;}
+
+/* MOBILE NAV */
+.mobile-drawer{
+  display:none;position:fixed;top:66px;left:0;right:0;bottom:0;
+  background:rgba(8,11,18,0.97);backdrop-filter:blur(24px);
+  z-index:800;padding:28px;
+  flex-direction:column;gap:6px;
+  border-top:1px solid var(--border);
+}
+.mobile-drawer.open{display:flex;}
+.mobile-drawer a{
+  padding:13px 18px;border-radius:10px;font-size:0.95rem;font-weight:500;
+  color:var(--text2);cursor:pointer;transition:all 0.2s;
+}
+.mobile-drawer a:hover,.mobile-drawer a.active{color:var(--text);background:var(--surface);}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px){
+  .blog-layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .ft-top{grid-template-columns:1fr 1fr;}
+  .art-layout{grid-template-columns:1fr;padding:40px 24px;}
+  .art-sidebar{display:none;}
+  .about-numbers{grid-template-columns:repeat(2,1fr);}
+  .mag-row{grid-template-columns:1fr;}
+  .mag-side{flex-direction:row;}
+}
+@media(max-width:768px){
+  nav{padding:0 18px;}
+  .nav-links,.nav-search-btn{display:none;}
+  .hamburger{display:block;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{height:320px;}
+  .hero-left{padding:44px 22px;}
+  .section,.blog-main{padding:36px 18px;}
+  .cat-strip,.filter-row{padding:0 18px;}
+  .nl-section{margin:0 18px 36px;}
+  .nl-grid{grid-template-columns:1fr;}
+  .nl-right{display:none;}
+  .nl-left{padding:36px 28px;}
+  .nl-form{flex-direction:column;}
+  .contact-split{grid-template-columns:1fr;}
+  .contact-left{display:none;}
+  .contact-right{padding:44px 22px;}
+  .about-hero-section{grid-template-columns:1fr;}
+  .about-right{display:none;}
+  .about-left{padding:56px 22px;}
+  .ft-top{grid-template-columns:1fr;}
+  .cats-grid,.authors-grid,.blog-hd,.cats-hd,.authors-hd{padding:36px 18px;}
+  .apr-info{flex-direction:column;align-items:flex-start;}
+  .form-row{grid-template-columns:1fr;}
+  .big-card{grid-template-columns:1fr;}
+  .about-numbers{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="rdProgress" style="display:none" aria-hidden="true"><div class="reading-bar" id="rdBar"></div></div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-logo" onclick="goPage('home')"><span class="logo-em">Ink</span><span class="logo-plain">well</span></div>
+  <ul class="nav-links">
+    <li><a onclick="goPage('home')" id="nl-home" class="active">Home</a></li>
+    <li><a onclick="goPage('blog')" id="nl-blog">Blog</a></li>
+    <li><a onclick="goPage('categories')" id="nl-categories">Categories</a></li>
+    <li><a onclick="goPage('authors')" id="nl-authors">Authors</a></li>
+    <li><a onclick="goPage('about')" id="nl-about">About</a></li>
+    <li><a onclick="goPage('contact')" id="nl-contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button type="button" class="nav-search-btn" onclick="goPage('blog');setTimeout(()=>document.getElementById('mainSearch').focus(),300)">🔍 Search articles</button>
+    <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button type="button" class="nav-subscribe" onclick="goPage('contact')">Subscribe Free</button>
+    <button type="button" class="hamburger" onclick="toggleDrawer()">☰</button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mDrawer" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+  <a onclick="goPage('home');toggleDrawer()" id="md-home" class="active">🏠 Home</a>
+  <a onclick="goPage('blog');toggleDrawer()" id="md-blog">📝 Blog</a>
+  <a onclick="goPage('categories');toggleDrawer()" id="md-categories">🏷️ Categories</a>
+  <a onclick="goPage('authors');toggleDrawer()" id="md-authors">✍️ Authors</a>
+  <a onclick="goPage('about');toggleDrawer()" id="md-about">ℹ️ About</a>
+  <a onclick="goPage('contact');toggleDrawer()" id="md-contact">📧 Contact</a>
+</div>
+
+<main id="main-content">
+<!-- ════════ HOME ════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Est. 2021 · Premium Publishing</div>
+      <h1 class="hero-title">
+        <span class="line1">Stories</span>
+        <span class="line2">that move</span>
+        <span class="line3">the world.</span>
+      </h1>
+      <p class="hero-desc">A curated publication exploring technology, culture, design, science and the ideas quietly shaping how we live, work and think.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn-primary" onclick="goPage('blog')">Explore All Articles</button>
+        <button type="button" class="btn-secondary" onclick="goPage('about')">Our Mission →</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="hero-stat-num">240+</span><div class="hero-stat-label">Articles Published</div></div>
+        <div><span class="hero-stat-num">48K</span><div class="hero-stat-label">Monthly Readers</div></div>
+        <div><span class="hero-stat-num">12</span><div class="hero-stat-label">Expert Authors</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-featured-card" onclick="openArticle(0)">
+        <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80" alt="AI Creativity" id="heroImg">
+        <div class="hero-card-overlay">
+          <span class="h-badge">✦ Featured Story</span>
+          <div class="h-cat" id="heroCat">Technology</div>
+          <div class="h-title" id="heroTitle">The Quiet Revolution: How AI is Reshaping Creativity</div>
+          <div class="h-meta">
+            <img class="h-avatar" id="heroAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="">
+            <span id="heroAuthorName">Sophia Reed</span>
+            <span>·</span><span id="heroDate">Apr 12, 2026</span>
+            <span>·</span><span id="heroRead">8 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap"><div class="ticker-inner" id="tickerInner" aria-hidden="true"></div></div>
+
+  <div class="cat-strip">
+    <button type="button" class="cat-btn active" onclick="homeFilter(this,'all')">All</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'technology')">Technology</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'culture')">Culture</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'design')">Design</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'science')">Science</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'business')">Business</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'travel')">Travel</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'wellness')">Wellness</button>
+    <button type="button" class="cat-btn" onclick="homeFilter(this,'food')">Food</button>
+  </div>
+
+  <div class="section" style="padding-bottom:0">
+    <div class="section-hd"><h2 class="section-title">Featured <span>Story</span></h2></div>
+    <div id="homeBig"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-hd">
+      <h2 class="section-title">Recent <span>Stories</span></h2>
+      <span class="see-all" onclick="goPage('blog')">See all articles →</span>
+    </div>
+    <div class="grid-3" id="homeGrid"></div>
+  </div>
+
+  <div class="nl-section">
+    <div class="nl-grid">
+      <div class="nl-left">
+        <div class="nl-tag">Newsletter</div>
+        <h2 class="nl-title">Get the best ideas,<br><em>delivered weekly.</em></h2>
+        <p class="nl-desc">Join 48,000+ curious minds who receive our hand-picked articles every Tuesday morning. No spam. Unsubscribe anytime.</p>
+        <div class="nl-form">
+          <input class="nl-input" type="email" placeholder="your@email.com" id="nlEmail">
+          <button type="button" class="btn-primary" onclick="doSubscribe()">Subscribe Free</button>
+        </div>
+      </div>
+      <div class="nl-right">
+        <div class="nl-quote">
+          <blockquote>"Great writing is an act of radical generosity."</blockquote>
+          <cite>— The Inkwell Manifesto</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ BLOG ════════ -->
+<div class="page" id="page-blog">
+  <div class="blog-hd">
+    <h1>The <em>Archive</em></h1>
+    <p>Hundreds of articles across technology, culture, design, science, business, travel and more</p>
+    <div class="search-wrap">
+      <input type="text" id="mainSearch" placeholder="Search articles, authors, topics…" aria-label="Search articles" oninput="doBlogSearch()">
+      <span class="s-icon">🔍</span>
+    </div>
+  </div>
+  <div class="filter-row">
+    <button type="button" class="filter-chip active" onclick="setBlogFilter(this,'all')">All</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'technology')">Technology</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'culture')">Culture</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'design')">Design</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'science')">Science</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'business')">Business</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'travel')">Travel</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'wellness')">Wellness</button>
+    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'food')">Food</button>
+  </div>
+  <div class="blog-main">
+    <div class="blog-layout">
+      <div><div class="grid-3" id="blogGrid"></div></div>
+      <aside class="sidebar">
+        <div class="sidebar-widget"><div class="sw-title">Trending Now</div><div id="trendingList"></div></div>
+        <div class="sidebar-widget"><div class="sw-title">Popular Topics</div><div class="topic-cloud" id="topicCloud"></div></div>
+        <div class="sidebar-widget"><div class="sw-title">Top Authors</div><div id="miniAuthors"></div></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ARTICLE ════════ -->
+<div class="page" id="page-article">
+  <div class="art-hero">
+    <img id="artHeroImg" src="" alt="">
+    <div class="art-hero-overlay"></div>
+    <div class="art-hero-content">
+      <div class="art-cat-badge" id="artCat"></div>
+      <h1 class="art-h1" id="artTitle"></h1>
+      <div class="art-meta">
+        <div class="art-author-chip" onclick="openAuthorProfile(currentAuthorIdx)">
+          <img class="art-aimg" id="artAimg" src="" alt="">
+          <span class="art-aname" id="artAname"></span>
+        </div>
+        <span id="artDate"></span><span>·</span>
+        <span id="artRead"></span><span>·</span>
+        <span id="artViews"></span>
+      </div>
+    </div>
+  </div>
+  <div class="art-layout">
+    <div>
+      <div class="art-body" id="artBody"></div>
+      <div class="art-tags" id="artTags"></div>
+      <div class="share-row">
+        <span class="share-label">Share</span>
+        <button type="button" class="share-btn" onclick="showToast('🔗 Link copied!','success')">🔗 Copy Link</button>
+        <button type="button" class="share-btn" onclick="showToast('Shared on 𝕏!')">𝕏 Twitter</button>
+        <button type="button" class="share-btn" onclick="showToast('Shared on LinkedIn!')">in LinkedIn</button>
+        <button type="button" class="share-btn" onclick="showToast('Saved! 🔖','success')">🔖 Save</button>
+      </div>
+      <div class="author-card-art" id="artAuthorCard"></div>
+      <div class="section-hd" style="margin-top:38px"><h2 class="section-title">Related <span>Articles</span></h2></div>
+      <div class="grid-3" id="relatedGrid"></div>
+    </div>
+    <aside class="art-sidebar">
+      <div class="art-sticky">
+        <div class="sidebar-widget"><div class="sw-title">More from Author</div><div id="authorMoreList"></div></div>
+        <div class="sidebar-widget"><div class="sw-title">You Might Like</div><div id="youMightLike"></div></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ════════ CATEGORIES ════════ -->
+<div class="page" id="page-categories">
+  <div class="cats-hd">
+    <h1>Explore by <span style="font-style:italic;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Category</span></h1>
+    <p>Browse our editorial verticals — each covering a rich world of ideas</p>
+  </div>
+  <div class="cats-grid" id="catsGrid"></div>
+</div>
+
+<!-- ════════ AUTHORS LIST ════════ -->
+<div class="page" id="page-authors">
+  <div class="authors-hd">
+    <h1>Meet the <span style="font-style:italic;background:linear-gradient(135deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Writers</span></h1>
+    <p>Our team of expert contributors — journalists, researchers, designers, and thinkers</p>
+  </div>
+  <div class="authors-grid" id="authorsGrid"></div>
+</div>
+
+<!-- ════════ AUTHOR PROFILE ════════ -->
+<div class="page" id="page-authorprofile">
+  <div class="author-profile-page">
+    <div class="apr-hero">
+      <div class="apr-banner"><img id="aprBanner" src="" alt=""><div class="apr-banner-overlay"></div></div>
+      <div class="apr-info">
+        <img class="apr-photo" id="aprPhoto" src="" alt="">
+        <div class="apr-details">
+          <div class="apr-name" id="aprName"></div>
+          <div class="apr-role" id="aprRole"></div>
+          <div class="apr-bio" id="aprBio"></div>
+          <div class="apr-stats" id="aprStats"></div>
+          <div class="apr-socials" id="aprSocials"></div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-hd">
+        <h2 class="section-title">Published <span>Articles</span></h2>
+        <span class="see-all" id="aprArticleCount"></span>
+      </div>
+      <div class="grid-3" id="aprPostsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ABOUT ════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero-section">
+    <div class="about-left">
+      <div class="about-label">Our Story</div>
+      <h1 class="about-h1">We believe great writing <em>changes minds</em> and moves people.</h1>
+      <p class="about-p">Inkwell was founded in 2021 with a simple belief: the world needs more thoughtful, long-form writing that challenges assumptions and opens new perspectives.</p>
+      <p class="about-p">We're a team of writers, editors, and thinkers who care deeply about the craft of storytelling and the power of ideas to shift culture.</p>
+      <p class="about-p">Our niche sits at the crossroads of technology, culture, and design — the spaces where the future is being quietly and irreversibly shaped.</p>
+      <div style="display:flex;gap:12px;margin-top:22px">
+        <button type="button" class="btn-primary" onclick="goPage('contact')">Write for Us</button>
+        <button type="button" class="btn-secondary" onclick="goPage('authors')">Meet the Team →</button>
+      </div>
+    </div>
+    <div class="about-right">
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80" alt="">
+      <div class="about-right-content">
+        <div class="about-bq">"The purpose of a writer is to keep civilization from destroying itself."</div>
+        <div class="about-cite">— Albert Camus</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-numbers">
+    <div class="about-num-item"><div class="about-num-val">242+</div><div class="about-num-label">Articles Published</div></div>
+    <div class="about-num-item"><div class="about-num-val">48K</div><div class="about-num-label">Monthly Readers</div></div>
+    <div class="about-num-item"><div class="about-num-val">12</div><div class="about-num-label">Expert Writers</div></div>
+    <div class="about-num-item"><div class="about-num-val">4.9★</div><div class="about-num-label">Reader Rating</div></div>
+  </div>
+  <div class="values-section">
+    <h2>Our Editorial Values</h2>
+    <p class="values-sub">The principles that guide every word we publish</p>
+    <div class="values-grid">
+      <div class="value-card"><span class="v-icon">✍️</span><h3>Depth Over Clicks</h3><p>We never chase pageviews. Every piece earns its place through substance, craft, and intellectual honesty.</p></div>
+      <div class="value-card"><span class="v-icon">🔍</span><h3>Rigorous Research</h3><p>Claims are backed by evidence. We cite our sources openly and correct our errors without hesitation.</p></div>
+      <div class="value-card"><span class="v-icon">🌍</span><h3>Global Perspective</h3><p>Our writers span five continents and bring diverse lived experiences and viewpoints to every story.</p></div>
+      <div class="value-card"><span class="v-icon">⚖️</span><h3>Editorial Independence</h3><p>Zero advertiser influence. Zero sponsored content disguised as journalism. Our readers come first.</p></div>
+      <div class="value-card"><span class="v-icon">♿</span><h3>Accessibility First</h3><p>Great ideas should be readable by everyone, on any device, in any bandwidth condition, anywhere.</p></div>
+      <div class="value-card"><span class="v-icon">🤝</span><h3>Reader Community</h3><p>We grow with our readers — your feedback, letters, and questions shape what we explore next.</p></div>
+    </div>
+  </div>
+  <div class="team-section">
+    <h2>The People Behind Inkwell</h2>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</div>
+
+<!-- ════════ CONTACT ════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-split">
+    <div class="contact-left">
+      <h1>Let's create<br><em>something</em><br>together.</h1>
+      <p>Whether you're a writer with a story to tell, a researcher with data to share, or just a reader with a question — we'd love to hear from you.</p>
+      <div class="ci-item"><div class="ci-icon-wrap">📧</div><div><div class="ci-label">Email</div><div class="ci-val">hello@inkwell.com<br>editorial@inkwell.com</div></div></div>
+      <div class="ci-item"><div class="ci-icon-wrap">📍</div><div><div class="ci-label">Location</div><div class="ci-val">San Francisco, CA<br>Remote-first across 8 countries</div></div></div>
+      <div class="ci-item"><div class="ci-icon-wrap">⏱️</div><div><div class="ci-label">Response Time</div><div class="ci-val">We reply within 2–3 business days</div></div></div>
+      <div class="ci-item"><div class="ci-icon-wrap">✍️</div><div><div class="ci-label">Guest Posts</div><div class="ci-val">We welcome quality guest submissions. Pitch us your idea!</div></div></div>
+    </div>
+    <div class="contact-right">
+      <h2>Send us a message</h2>
+      <div class="form-row">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@example.com"></div>
+      <div class="fg">
+        <label>Inquiry Type</label>
+        <select><option>Guest Post / Collaboration</option><option>Newsletter Subscription</option><option>Press / Media Enquiry</option><option>General Question</option><option>Report an Error</option></select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell us more…"></textarea></div>
+      <button type="button" class="submit-btn" onclick="doSubmit()">Send Message ✦</button>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <h2>Inkwell</h2>
+      <p>A premium publication dedicated to long-form writing at the intersection of technology, culture, design and science.</p>
+      <div class="ft-socials">
+        <button type="button" class="ft-social" onclick="showToast('Opening Twitter…')">𝕏</button>
+        <button type="button" class="ft-social" onclick="showToast('Opening LinkedIn…')">in</button>
+        <button type="button" class="ft-social" onclick="showToast('Opening Instagram…')">ig</button>
+        <button type="button" class="ft-social" onclick="showToast('Opening RSS…')">◉</button>
+      </div>
+    </div>
+    <div class="ft-col"><h4>Navigate</h4><ul>
+      <li><a onclick="goPage('home')">Home</a></li><li><a onclick="goPage('blog')">Blog</a></li>
+      <li><a onclick="goPage('categories')">Categories</a></li><li><a onclick="goPage('authors')">Authors</a></li>
+      <li><a onclick="goPage('about')">About</a></li><li><a onclick="goPage('contact')">Contact</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>Topics</h4><ul>
+      <li><a>Technology</a></li><li><a>Culture</a></li><li><a>Design</a></li><li><a>Science</a></li>
+      <li><a>Business</a></li><li><a>Travel</a></li><li><a>Wellness</a></li><li><a>Food</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>Company</h4><ul>
+      <li><a onclick="goPage('about')">About Us</a></li><li><a onclick="goPage('contact')">Write for Us</a></li>
+      <li><a>Privacy Policy</a></li><li><a>Terms of Use</a></li><li><a>Accessibility</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>Newsletter</h4><ul>
+      <li><a>Weekly Digest</a></li><li><a>Tech Roundup</a></li><li><a>Culture Brief</a></li>
+      <li><a>Design Notes</a></li><li><a>Science Weekly</a></li>
+    </ul></div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2026 Inkwell Publication. All rights reserved.</span>
+    <span>Crafted with care for curious minds everywhere ✦</span>
+  </div>
+</footer>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ══════════════ DATA ══════════════
+const AUTHORS = [
+  {id:0,name:'Sophia Reed',photo:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80',banner:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80',role:'Senior Technology Writer',bio:'Sophia explores the intersection of technology and human culture. With a background in cognitive science and journalism, she brings depth and nuance to complex topics that others oversimplify.',articles:7,readers:'142K',rating:'4.9',social:['𝕏 Twitter','in LinkedIn','◉ RSS']},
+  {id:1,name:'Marcus Chen',photo:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80',banner:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=900&q=80',role:'Culture & Society Editor',bio:'Marcus writes about how technology reshapes social norms, identity, and community. His essays have been cited in academic research and referenced in major global publications.',articles:6,readers:'98K',rating:'4.8',social:['𝕏 Twitter','in LinkedIn']},
+  {id:2,name:'Layla Torres',photo:'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80',banner:'https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&q=80',role:'Design Correspondent',bio:'Layla covers visual culture, UX philosophy, and the aesthetics of everyday objects. She studied architecture in Barcelona before falling completely in love with words.',articles:5,readers:'76K',rating:'4.9',social:['𝕏 Twitter','ig Instagram','in LinkedIn']},
+  {id:3,name:'James Wright',photo:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&q=80',banner:'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=900&q=80',role:'Science & Innovation Writer',bio:'James translates complex scientific research into engaging narratives for general readers. A former research scientist who became a full-time science storyteller.',articles:5,readers:'89K',rating:'4.7',social:['𝕏 Twitter','◉ RSS']},
+  {id:4,name:'Amara Okonkwo',photo:'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80',banner:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80',role:'Business & Economics Writer',bio:'Amara covers the global economy, startups, leadership, and the future of work. She brings a sharp analytical lens shaped by years in financial journalism.',articles:4,readers:'63K',rating:'4.8',social:['𝕏 Twitter','in LinkedIn']},
+  {id:5,name:'Leo Tanaka',photo:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80',banner:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80',role:'Travel & Culture Writer',bio:'Leo has visited over 60 countries and writes about slow travel, place-making, cultural immersion, and what it means to truly arrive somewhere.',articles:4,readers:'55K',rating:'4.9',social:['ig Instagram','𝕏 Twitter']},
+];
+
+const ARTICLES = [
+  {id:0,cat:'Technology',title:'The Quiet Revolution: How AI is Reshaping the Way We Think About Creativity',excerpt:'For centuries, creativity was considered uniquely human. But as generative tools become more capable, we must ask: what does it truly mean to create something from nothing?',date:'Apr 12, 2026',read:'8 min',views:'14.2K views',author:0,tags:['AI','Creativity','Future'],img:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80',featured:true},
+  {id:1,cat:'Culture',title:'The New Loneliness: Why We Have More Ways to Connect Than Ever — And Feel More Alone',excerpt:'Despite unprecedented digital connectivity, loneliness has reached epidemic levels. Researchers and philosophers weigh in on why human connection is harder than ever to find.',date:'Apr 9, 2026',read:'11 min',views:'22.8K views',author:1,tags:['Society','Mental Health','Technology'],img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=80',featured:false},
+  {id:2,cat:'Design',title:'The Grid is Dead: How Modern Designers Are Embracing Chaos as a Creative Language',excerpt:'From brutalist websites to asymmetric layouts, a new wave of designers is systematically breaking every foundational rule in the name of raw authentic expression.',date:'Apr 7, 2026',read:'6 min',views:'9.1K views',author:2,tags:['Design','Aesthetics','Web'],img:'https://images.unsplash.com/photo-1558655146-d09347e92766?w=700&q=80',featured:false},
+  {id:3,cat:'Science',title:'CRISPR at 10: The Promise, the Peril, and What Comes Next for Gene Editing',excerpt:'A decade after its first therapeutic use, gene editing technology sits at a crossroads of miraculous potential and profound, unresolved ethical questions about the nature of life.',date:'Apr 5, 2026',read:'14 min',views:'18.4K views',author:3,tags:['Biology','Ethics','Medicine'],img:'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=700&q=80',featured:false},
+  {id:4,cat:'Business',title:'The End of the Office: Inside the Companies Doubling Down on Remote Work in 2026',excerpt:'While many employers mandate returns to the office, a growing cohort of forward-thinking companies is proving that distributed teams can outperform co-located ones in every metric.',date:'Apr 3, 2026',read:'9 min',views:'31.6K views',author:4,tags:['Remote Work','Future','Leadership'],img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80',featured:false},
+  {id:5,cat:'Travel',title:'Slow Travel: Why More People Are Spending Months, Not Days, in One Place',excerpt:'The rise of remote work has spawned a new kind of traveler — one who prioritizes depth over breadth, neighborhood over tourist trail, and belonging over bucket lists.',date:'Apr 1, 2026',read:'7 min',views:'12.3K views',author:5,tags:['Travel','Lifestyle','Remote Work'],img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80',featured:false},
+  {id:6,cat:'Technology',title:'Beyond the Hype: What Quantum Computing Can Actually Do Right Now',excerpt:'Strip away the breathless buzzwords and quantum computing is still extraordinary — just not in the ways most headlines suggest. A clear-eyed look at where we really are.',date:'Mar 29, 2026',read:'10 min',views:'8.7K views',author:0,tags:['Quantum','Computing','Science'],img:'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=700&q=80',featured:false},
+  {id:7,cat:'Culture',title:'Reading in the Age of Distraction: A Personal Defense of the 600-Page Novel',excerpt:'Short-form content has thoroughly colonized our attention spans. Here is why the long, slow, difficult novel is not just surviving in 2026 — it is experiencing a quiet renaissance.',date:'Mar 26, 2026',read:'5 min',views:'19.2K views',author:1,tags:['Books','Culture','Attention'],img:'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80',featured:false},
+  {id:8,cat:'Design',title:'The Color of Now: Pantone, Cultural Anxiety, and the Colors We Choose to Live In',excerpt:'Color trends are never purely aesthetic decisions. They are emotional and political barometers of a civilization in flux, reflecting what we fear, want, and hope for.',date:'Mar 24, 2026',read:'7 min',views:'11.5K views',author:2,tags:['Color','Trend','Psychology'],img:'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=700&q=80',featured:false},
+  {id:9,cat:'Science',title:'The Microbiome Revolution: How the Bacteria in Your Gut May Be Running Your Mind',excerpt:'New research suggests the gut-brain axis is far more powerful than scientists previously believed. The trillions of microbes inside us may be shaping our moods, decisions, and even personality.',date:'Mar 20, 2026',read:'12 min',views:'25.1K views',author:3,tags:['Biology','Brain','Health'],img:'https://images.unsplash.com/photo-1576086213369-97a306d36557?w=700&q=80',featured:false},
+  {id:10,cat:'Business',title:'The Founder Trap: Why So Many Brilliant Entrepreneurs Struggle to Build Great Companies',excerpt:'Having a world-changing idea and being able to execute it at scale are completely different skills. An honest look at why so many visionaries fail at building lasting organizations.',date:'Mar 17, 2026',read:'10 min',views:'16.8K views',author:4,tags:['Startups','Leadership','Business'],img:'https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80',featured:false},
+  {id:11,cat:'Travel',title:'Japan Off-Season: The Country Nobody Talks About in February',excerpt:'Every traveler knows cherry blossom season Japan. But the quiet, cold, uncrowded Japan of deep winter is an entirely different — and arguably more honest — country to discover.',date:'Mar 14, 2026',read:'8 min',views:'13.4K views',author:5,tags:['Japan','Travel','Culture'],img:'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700&q=80',featured:false},
+  {id:12,cat:'Wellness',title:'The Science of Stillness: What Happens to Your Brain When You Finally Stop Doing Things',excerpt:'In a culture that celebrates productivity above all else, the neuroscience of rest and deliberate non-doing may hold the key to creativity, memory, and genuine wellbeing.',date:'Mar 10, 2026',read:'9 min',views:'28.9K views',author:1,tags:['Wellness','Neuroscience','Rest'],img:'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&q=80',featured:false},
+  {id:13,cat:'Food',title:'Fermentation Renaissance: How Ancient Preservation Is Reshaping Modern Cuisine',excerpt:'From kimchi to kefir to the sourdough revival, a global wave of interest in fermentation is transforming kitchens, reshaping supply chains, and reconnecting people with food history.',date:'Mar 7, 2026',read:'6 min',views:'7.6K views',author:5,tags:['Food','Culture','Health'],img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=80',featured:false},
+  {id:14,cat:'Technology',title:'The Attention Economy Is Broken. Here Is What a Better Internet Could Look Like',excerpt:'The business model of capturing and selling human attention has made the internet hostile and hollow. A growing movement of technologists are imagining a fundamentally different web.',date:'Mar 3, 2026',read:'13 min',views:'20.3K views',author:0,tags:['Internet','Society','Design'],img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80',featured:false},
+  {id:15,cat:'Design',title:'Why Brutalist Architecture is Having a Comeback — And What It Means',excerpt:'Once despised as cold and inhuman, brutalist concrete structures are being rediscovered, preserved, and celebrated. What changed? A look at shifting aesthetics and cultural memory.',date:'Feb 28, 2026',read:'8 min',views:'10.1K views',author:2,tags:['Architecture','Aesthetics','History'],img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80',featured:false},
+  {id:16,cat:'Culture',title:'The Death of the Monoculture: How the Internet Fractured Shared Reality',excerpt:'A generation ago, everyone watched the same shows, heard the same songs, and read the same news. The fragmentation of media has created both freedom and a profound new loneliness.',date:'Feb 24, 2026',read:'11 min',views:'17.5K views',author:1,tags:['Media','Culture','Society'],img:'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=700&q=80',featured:false},
+  {id:17,cat:'Science',title:'Dark Matter, Dark Energy, and the Uncomfortable Possibility That Physics Is Broken',excerpt:'The standard model of physics has worked remarkably well for decades. But accumulating anomalies are forcing physicists to confront the uncomfortable possibility that something fundamental is wrong.',date:'Feb 20, 2026',read:'15 min',views:'14.9K views',author:3,tags:['Physics','Space','Science'],img:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80',featured:false},
+  {id:18,cat:'Wellness',title:'Rethinking Burnout: Why Rest Is Not Enough and What Actually Works',excerpt:'Burnout has been medicalized, workshopped, and productized — but rates keep rising. A new understanding from occupational psychology suggests we have been solving the wrong problem.',date:'Feb 16, 2026',read:'10 min',views:'33.2K views',author:1,tags:['Burnout','Work','Psychology'],img:'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700&q=80',featured:false},
+  {id:19,cat:'Food',title:'The Last Bakers: A Portrait of Traditional Bread-Making Before It Disappears',excerpt:'In a dozen countries, the ancient art of traditional bread-making is disappearing as industrial baking takes over. This is a portrait of the bakers still keeping the old ways alive.',date:'Feb 12, 2026',read:'9 min',views:'8.4K views',author:5,tags:['Food','Tradition','Culture'],img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700&q=80',featured:false},
+  // ═══ TWO NEW STORIES ═══
+  {id:20,cat:'Technology',title:'The Sleep Stack: How Silicon Valley Turned Rest Into a Productivity Obsession',excerpt:'From $4,000 smart mattresses to AI-powered sleep coaches, the tech industry has quietly built a billion-dollar empire around optimizing something humans did perfectly well before spreadsheets existed.',date:'Apr 18, 2026',read:'9 min',views:'6.1K views',author:0,tags:['Wellness','Tech','Culture'],img:'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=700&q=80',featured:false},
+  {id:21,cat:'Culture',title:'After the Algorithm: A New Generation of Readers Is Rediscovering Bookshops',excerpt:'Tired of recommendation engines that only show them what they already like, young readers are walking into independent bookstores with a radical request: just surprise me.',date:'Apr 16, 2026',read:'7 min',views:'9.4K views',author:1,tags:['Books','Culture','Retail'],img:'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=80',featured:false},
+];
+
+const ARTICLE_BODY = `
+<p>For centuries, the act of creation was considered the last exclusively human territory. Machines could calculate, manufacture, and analyze — but create? That was ours. The ineffable spark of imagination, the ability to reach across the void and pull something into existence that had never existed before: this was the sacred gift that set us apart.</p>
+<p>And then, almost imperceptibly, that frontier began to move.</p>
+<h2>The Question No One Wanted to Ask</h2>
+<p>The shift did not arrive the way science fiction promised. There was no dramatic moment, no robot painting a masterpiece on the steps of the Louvre to gasps from onlooking humans. Instead, it arrived in the form of a text box — a deceptively simple interface into which you could type words and watch fully-formed ideas materialize in seconds.</p>
+<blockquote>"Creativity has always been about recombination — taking what exists and seeing it in a new light. The question is who gets to do the seeing."</blockquote>
+<p>The products changed quickly. First came images: type a sentence and receive a detailed visual rendering. Then music: describe a feeling and receive a fully arranged composition. Then video, then code, then long-form prose that read like something a thoughtful person had spent an afternoon writing.</p>
+<h2>What Cognitive Science Actually Says</h2>
+<p>Cognitive scientists have long known that human creativity is considerably less mysterious than we imagine. Research consistently shows that most "original" ideas emerge from the recombination of existing concepts stored in long-term memory. We are, at our core, extraordinarily sophisticated pattern-matching machines — ones who draw patterns from a vast, emotionally resonant library of lived experience.</p>
+<ul>
+  <li>Every metaphor we reach for carries a personal biography — the moment we first encountered it, the emotional context in which it was formed.</li>
+  <li>Every aesthetic choice we make is shaped by every beautiful thing we have ever encountered, weighted by emotional salience.</li>
+  <li>The most "original" works of art are typically the ones that find unexpected connections between things that already exist.</li>
+</ul>
+<p>This is not a diminishment of human creativity. It is, in fact, what makes it remarkable. We draw from an unimaginably vast and emotionally charged repository. The question AI raises is whether that emotional charge is what matters, or whether it is simply the depth and breadth of the pattern library.</p>
+<h2>The Authorship Question</h2>
+<p>As AI-generated images flood design platforms and AI-written text fills content pipelines, a more urgent question emerges — not about capability, but about authorship and credit. When a photographer uses editing software to process a raw image, we do not credit the software developers with the artistic vision. But when a writer uses a language model to draft an entire article, the attribution feels considerably murkier.</p>
+<p>Perhaps the answer lies not in the tools themselves but in the intentionality and judgment behind their use. The photographer still chose the subject, the light, the angle, the decisive moment. The writer still chose what to ask, what to keep, what to discard, and what meaning to impose on the resulting text. Creativity, in this framing, becomes increasingly curatorial — a practice of sophisticated selection and arrangement rather than pure generation from nothing.</p>
+<h2>What This Means for All of Us</h2>
+<p>The implications extend far beyond the creative professions. If the tools of creation become universally accessible — if anyone can produce high-quality music, writing, and visual art at minimal cost — what happens to the cultural value we have historically assigned to creative work? Does the market for human-made art collapse, or does scarcity of genuinely human expression drive its value higher?</p>
+<p>The honest answer is that we do not yet know. We are in the earliest chapters of a transformation whose ultimate shape remains opaque. What we can say with confidence is that the questions being raised — about creativity, authorship, value, and what makes us human — are among the most important questions of our era. And they deserve more than breathless hype or defensive dismissal.</p>`;
+
+const CATS = [
+  {name:'Technology',icon:'💻',desc:'AI, software, hardware, the internet and the future of human-machine interaction.',count:4,img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'},
+  {name:'Culture',icon:'🎭',desc:'Society, identity, media, art, and the ever-evolving fabric of how we live together.',count:5,img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80'},
+  {name:'Design',icon:'✏️',desc:'Visual culture, UX philosophy, architecture, typography, and the aesthetics of daily life.',count:3,img:'https://images.unsplash.com/photo-1558655146-d09347e92766?w=600&q=80'},
+  {name:'Science',icon:'🔬',desc:'Biology, physics, climate, space, and the research reshaping our understanding of reality.',count:3,img:'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80'},
+  {name:'Business',icon:'📈',desc:'Startups, economics, leadership, remote work and the future of organizations.',count:2,img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80'},
+  {name:'Travel',icon:'🌍',desc:'Slow travel, place-making, cultural immersion, and the meaning of movement.',count:2,img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'},
+  {name:'Wellness',icon:'🧘',desc:'Mental health, neuroscience, rest, and the science of living better.',count:2,img:'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80'},
+  {name:'Food',icon:'🍽️',desc:'Food culture, culinary history, fermentation, and the stories behind what we eat.',count:2,img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80'},
+];
+
+// ══════════ STATE ══════════
+let blogFilter = 'all';
+let currentArticleId = 0;
+let currentAuthorIdx = 0;
+let drawerOpen = false;
+
+// ══════════ UTILS ══════════
+function catClass(cat){
+  const m={Technology:'cat-tech',Culture:'cat-culture',Design:'cat-design',Science:'cat-science',Business:'cat-business',Travel:'cat-travel',Wellness:'cat-wellness',Food:'cat-food'};
+  return m[cat]||'cat-tech';
+}
+function showToast(msg,type=''){
+  const t=document.getElementById('toastEl');
+  t.textContent=msg;t.className='toast '+(type||'')+' show';
+  setTimeout(()=>t.className='toast',3500);
+}
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a,[id^="md-"]').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const nv=document.getElementById('nl-'+name);if(nv)nv.classList.add('active');
+  const md=document.getElementById('md-'+name);if(md)md.classList.add('active');
+  document.getElementById('rdProgress').style.display=name==='article'?'block':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(drawerOpen)toggleDrawer();
+}
+function toggleDrawer(){
+  drawerOpen=!drawerOpen;
+  document.getElementById('mDrawer').classList.toggle('open',drawerOpen);
+}
+
+// ══════════ CARD BUILDERS ══════════
+function makeCard(a,onclick){
+  const auth=AUTHORS[a.author];
+  return `<div class="acard" onclick="${onclick}">
+    <div class="acard-img">
+      <img src="${a.img}" alt="${a.title}" loading="lazy">
+      <span class="acard-cat-badge ${catClass(a.cat)}">${a.cat}</span>
+    </div>
+    <div class="acard-body">
+      <div class="acard-title">${a.title}</div>
+      <div class="acard-excerpt">${a.excerpt}</div>
+      <div class="acard-foot">
+        <div class="acard-author"><img src="${auth.photo}" alt="${auth.name}"><span>${auth.name}</span></div>
+        <div class="acard-rt">⏱ ${a.read}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function makeBigCard(a,onclick){
+  const auth=AUTHORS[a.author];
+  return `<div class="big-card" onclick="${onclick}">
+    <div class="bc-img"><img src="${a.img}" alt="${a.title}" loading="lazy"></div>
+    <div class="bc-body">
+      <div class="bc-tag">${a.cat}</div>
+      <div class="bc-title">${a.title}</div>
+      <div class="bc-excerpt">${a.excerpt}</div>
+      <div class="bc-meta"><img src="${auth.photo}" alt="${auth.name}"><span>${auth.name}</span><span>·</span><span>${a.date}</span><span>·</span><span>${a.read} read</span></div>
+    </div>
+  </div>`;
+}
+
+// ══════════ HOME ══════════
+function initHome(){
+  const topics=ARTICLES.map(a=>a.title).concat(ARTICLES.map(a=>a.title));
+  document.getElementById('tickerInner').innerHTML=topics.map(t=>`<span class="ticker-item">${t}</span>`).join('');
+  const feat=ARTICLES.find(a=>a.featured)||ARTICLES[0];
+  document.getElementById('homeBig').innerHTML=makeBigCard(feat,`openArticle(${feat.id})`);
+  // Show newest articles (including new ones) skipping featured
+  const recent=ARTICLES.filter(a=>!a.featured).slice(0,6);
+  document.getElementById('homeGrid').innerHTML=recent.map(a=>makeCard(a,`openArticle(${a.id})`)).join('');
+}
+function homeFilter(el,f){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const filtered=f==='all'?ARTICLES.filter(a=>!a.featured).slice(0,6):ARTICLES.filter(a=>a.cat.toLowerCase()===f);
+  document.getElementById('homeGrid').innerHTML=filtered.length
+    ?filtered.map(a=>makeCard(a,`openArticle(${a.id})`)).join('')
+    :'<p style="color:var(--text3);grid-column:1/-1;padding:20px">No articles in this category yet.</p>';
+}
+
+// ══════════ BLOG ══════════
+function initBlog(){renderBlog();renderSidebar();}
+function renderBlog(){
+  const q=(document.getElementById('mainSearch')||{}).value||'';
+  let list=blogFilter==='all'?[...ARTICLES]:ARTICLES.filter(a=>a.cat.toLowerCase()===blogFilter);
+  if(q){const ql=q.toLowerCase();list=list.filter(a=>a.title.toLowerCase().includes(ql)||a.excerpt.toLowerCase().includes(ql)||AUTHORS[a.author].name.toLowerCase().includes(ql)||a.tags.some(t=>t.toLowerCase().includes(ql)));}
+  document.getElementById('blogGrid').innerHTML=list.length
+    ?list.map(a=>makeCard(a,`openArticle(${a.id})`)).join('')
+    :`<div class="no-results"><p>🔍</p><strong>No results found</strong></div>`;
+}
+function setBlogFilter(el,f){
+  blogFilter=f;
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');renderBlog();
+}
+function doBlogSearch(){renderBlog();}
+function renderSidebar(){
+  const trend=[...ARTICLES].sort((a,b)=>parseFloat(b.views)-parseFloat(a.views)).slice(0,5);
+  document.getElementById('trendingList').innerHTML=trend.map((a,i)=>`
+    <div class="trending-item" onclick="openArticle(${a.id})">
+      <span class="tr-num">0${i+1}</span>
+      <div><div class="tr-title">${a.title}</div><div class="tr-meta">${AUTHORS[a.author].name} · ${a.views}</div></div>
+    </div>`).join('');
+  const tags=[...new Set(ARTICLES.flatMap(a=>a.tags))];
+  document.getElementById('topicCloud').innerHTML=tags.map(t=>`<span class="topic-tag" onclick="setBlogTag('${t}')">${t}</span>`).join('');
+  document.getElementById('miniAuthors').innerHTML=AUTHORS.map(a=>`
+    <div class="mini-author-item" onclick="openAuthorProfile(${a.id})">
+      <img class="ma-photo" src="${a.photo}" alt="${a.name}">
+      <div><div class="ma-name">${a.name}</div><div class="ma-role">${a.role}</div></div>
+      <span class="ma-count">${a.articles} articles</span>
+    </div>`).join('');
+}
+function setBlogTag(tag){goPage('blog');document.getElementById('mainSearch').value=tag;doBlogSearch();}
+
+// ══════════ ARTICLE ══════════
+function openArticle(id){
+  currentArticleId=id;
+  const a=ARTICLES[id];const auth=AUTHORS[a.author];currentAuthorIdx=a.author;
+  document.getElementById('artHeroImg').src=a.img;
+  document.getElementById('artCat').textContent=a.cat;
+  document.getElementById('artTitle').textContent=a.title;
+  document.getElementById('artAimg').src=auth.photo;
+  document.getElementById('artAname').textContent=auth.name;
+  document.getElementById('artDate').textContent=a.date;
+  document.getElementById('artRead').textContent=a.read+' read';
+  document.getElementById('artViews').textContent=a.views;
+  document.getElementById('artBody').innerHTML=ARTICLE_BODY;
+  document.getElementById('artTags').innerHTML=a.tags.map(t=>`<span class="art-tag">${t}</span>`).join('');
+  document.getElementById('artAuthorCard').innerHTML=`
+    <img class="ac-photo" src="${auth.photo}" alt="${auth.name}">
+    <div class="ac-info">
+      <h3>${auth.name}</h3><div class="ac-role">${auth.role}</div>
+      <div class="ac-bio">${auth.bio}</div>
+      <button type="button" class="ac-follow" onclick="openAuthorProfile(${auth.id})">View Full Profile →</button>
+    </div>`;
+  const rel=ARTICLES.filter(x=>x.id!==id&&x.cat===a.cat).slice(0,3);
+  const rel2=rel.length<3?[...rel,...ARTICLES.filter(x=>x.id!==id&&x.cat!==a.cat)].slice(0,3):rel;
+  document.getElementById('relatedGrid').innerHTML=rel2.map(r=>makeCard(r,`openArticle(${r.id})`)).join('');
+  const moreAuth=ARTICLES.filter(x=>x.author===a.author&&x.id!==id).slice(0,4);
+  document.getElementById('authorMoreList').innerHTML=moreAuth.map(r=>`
+    <div class="related-mini" onclick="openArticle(${r.id})">
+      <img class="rm-img" src="${r.img}" alt=""><div><div class="rm-cat">${r.cat}</div><div class="rm-title">${r.title}</div></div>
+    </div>`).join('');
+  const yml=ARTICLES.filter(x=>x.id!==id&&x.author!==a.author).sort(()=>Math.random()-0.5).slice(0,4);
+  document.getElementById('youMightLike').innerHTML=yml.map(r=>`
+    <div class="related-mini" onclick="openArticle(${r.id})">
+      <img class="rm-img" src="${r.img}" alt=""><div><div class="rm-cat">${r.cat}</div><div class="rm-title">${r.title}</div></div>
+    </div>`).join('');
+  goPage('article');
+}
+
+// ══════════ CATEGORIES ══════════
+function initCats(){
+  document.getElementById('catsGrid').innerHTML=CATS.map(c=>`
+    <div class="cat-big-card" onclick="goToCat('${c.name.toLowerCase()}')">
+      <img src="${c.img}" alt="${c.name}" loading="lazy">
+      <div class="cat-bg-overlay"></div>
+      <div class="cat-card-body">
+        <span class="cat-card-icon">${c.icon}</span>
+        <div class="cat-card-name">${c.name}</div>
+        <div class="cat-card-desc">${c.desc}</div>
+        <span class="cat-card-count">📚 ${c.count} articles</span>
+      </div>
+    </div>`).join('');
+}
+function goToCat(cat){
+  blogFilter=cat;goPage('blog');
+  document.querySelectorAll('.filter-chip').forEach(b=>{b.classList.remove('active');if(b.textContent.toLowerCase()===cat)b.classList.add('active');});
+  renderBlog();
+}
+
+// ══════════ AUTHORS ══════════
+function initAuthors(){
+  document.getElementById('authorsGrid').innerHTML=AUTHORS.map(a=>`
+    <div class="author-profile-card" onclick="openAuthorProfile(${a.id})">
+      <div class="apc-banner"><img src="${a.banner}" alt=""></div>
+      <div class="apc-body">
+        <div class="apc-photo-wrap"><img class="apc-photo" src="${a.photo}" alt="${a.name}"></div>
+        <div class="apc-name">${a.name}</div>
+        <div class="apc-role">${a.role}</div>
+        <div class="apc-bio">${a.bio}</div>
+        <div class="apc-stats">
+          <div class="apc-stat"><div class="apc-stat-n">${a.articles}</div><div class="apc-stat-l">Articles</div></div>
+          <div class="apc-stat"><div class="apc-stat-n">${a.readers}</div><div class="apc-stat-l">Readers</div></div>
+          <div class="apc-stat"><div class="apc-stat-n">${a.rating}★</div><div class="apc-stat-l">Rating</div></div>
+        </div>
+        <button type="button" class="view-profile-btn">View Full Profile →</button>
+      </div>
+    </div>`).join('');
+}
+function openAuthorProfile(idx){
+  const a=AUTHORS[idx];
+  document.getElementById('aprBanner').src=a.banner;
+  document.getElementById('aprPhoto').src=a.photo;
+  document.getElementById('aprName').textContent=a.name;
+  document.getElementById('aprRole').textContent=a.role;
+  document.getElementById('aprBio').textContent=a.bio;
+  document.getElementById('aprStats').innerHTML=`
+    <div class="apr-stat"><div class="apr-stat-n">${a.articles}</div><div class="apr-stat-l">Articles</div></div>
+    <div class="apr-stat"><div class="apr-stat-n">${a.readers}</div><div class="apr-stat-l">Readers</div></div>
+    <div class="apr-stat"><div class="apr-stat-n">${a.rating}★</div><div class="apr-stat-l">Rating</div></div>`;
+  document.getElementById('aprSocials').innerHTML=
+    a.social.map(s=>`<button type="button" class="apr-social" onclick="showToast('Opening ${s}...')">${s}</button>`).join('')+
+    `<button type="button" class="follow-btn" onclick="showToast('Following ${a.name}! 🎉','success')">+ Follow</button>`;
+  const posts=ARTICLES.filter(x=>x.author===idx);
+  document.getElementById('aprArticleCount').textContent=`${posts.length} articles`;
+  document.getElementById('aprPostsGrid').innerHTML=posts.map(p=>makeCard(p,`openArticle(${p.id})`)).join('');
+  goPage('authorprofile');
+}
+
+// ══════════ ABOUT ══════════
+function initAbout(){
+  document.getElementById('teamGrid').innerHTML=AUTHORS.map(a=>`
+    <div class="team-card" onclick="openAuthorProfile(${a.id})">
+      <img class="tc-photo" src="${a.photo}" alt="${a.name}">
+      <div class="tc-name">${a.name}</div>
+      <div class="tc-role">${a.role}</div>
+      <div class="tc-bio">${a.bio.substring(0,88)}…</div>
+    </div>`).join('');
+}
+
+// ══════════ FORMS ══════════
+function doSubscribe(){
+  const v=document.getElementById('nlEmail').value;
+  if(!v||!v.includes('@')){showToast('Please enter a valid email','error');return;}
+  document.getElementById('nlEmail').value='';
+  showToast('Welcome to Inkwell! 🎉 Check your inbox.','success');
+}
+function doSubmit(){showToast('Message sent! We\'ll reply within 2–3 business days ✦','success');}
+
+// ══════════ READING PROGRESS ══════════
+window.addEventListener('scroll',()=>{
+  if(document.getElementById('page-article').classList.contains('active')){
+    const h=document.documentElement.scrollHeight-window.innerHeight;
+    document.getElementById('rdBar').style.width=Math.min(100,(window.scrollY/h)*100)+'%';
+  }
+});
+
+// ══════════ THEME ══════════
+function toggleTheme(){
+  const html=document.documentElement;
+  const isLight=html.getAttribute('data-theme')==='light';
+  if(isLight){html.removeAttribute('data-theme');document.getElementById('themeToggle').textContent='🌙';localStorage.setItem('inkwell-theme','dark');}
+  else{html.setAttribute('data-theme','light');document.getElementById('themeToggle').textContent='☀️';localStorage.setItem('inkwell-theme','light');}
+}
+(function(){
+  const saved=localStorage.getItem('inkwell-theme');
+  if(saved==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('themeToggle').textContent='☀️';}
+})();
+
+// ══════════ INIT ══════════
+initHome();initBlog();initCats();initAuthors();initAbout();
+</script>
+</body>
+</html>
