@@ -41,24 +41,20 @@
   --text: #0f1629;
   --text2: #3d4d72;
   --text3: #8a96b8;
-  --accent: #e1f54c;
+  --accent: #4c6ef5;
   --accent2: #7c3aed;
   --accent3: #0284c7;
   --gold: #d97706;
   --rose: #e11d48;
   --green: #059669;
   --ember: #ea580c;
-  --glow-blue: rgba(174, 198, 20, 0.08);
+  --glow-blue: rgba(76,110,245,0.08);
   --glow-purple: rgba(124,58,237,0.07);
   --shadow: 0 8px 32px rgba(15,22,41,0.1);
   --shadow2: 0 20px 60px rgba(15,22,41,0.15);
   --nav-bg: rgba(245,247,255,0.9);
   --gradient-hero: linear-gradient(135deg, #f0f3ff 0%, #eef0fb 50%, #f5f7ff 100%);
 }
-
-
-.logo-em { font-style: italic; }
-.logo-plain { -webkit-text-fill-color: var(--accent); font-style: normal; }
 
 .theme-toggle {
   width: 40px; height: 40px; border-radius: 10px;
@@ -330,40 +326,6 @@ nav{
 .bc-excerpt{font-size:0.86rem;color:var(--text2);line-height:1.72;margin-bottom:22px;font-weight:300;}
 .bc-meta{display:flex;align-items:center;gap:12px;font-size:0.74rem;color:var(--text3);}
 .bc-meta img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border2);}
-
-/* ═══ NEW: MAGAZINE LAYOUT ROW ═══ */
-.mag-row{
-  display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-bottom:22px;
-}
-.mag-main{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:16px;overflow:hidden;cursor:pointer;
-  transition:all 0.3s;display:grid;grid-template-rows:1fr auto;
-}
-.mag-main:hover{border-color:var(--border2);box-shadow:var(--shadow);}
-.mag-main:hover .mag-img img{transform:scale(1.05);}
-.mag-img{height:280px;overflow:hidden;position:relative;}
-.mag-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
-.mag-body{padding:24px;}
-.mag-body .acard-title{font-size:1.4rem;-webkit-line-clamp:3;}
-.mag-side{display:flex;flex-direction:column;gap:12px;}
-.mini-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;overflow:hidden;cursor:pointer;
-  display:flex;gap:0;transition:all 0.25s;
-  flex-direction:column;flex:1;
-}
-.mini-card:hover{border-color:var(--border2);transform:translateX(3px);}
-.mini-card-img{height:100px;overflow:hidden;}
-.mini-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
-.mini-card:hover .mini-card-img img{transform:scale(1.08);}
-.mini-card-body{padding:14px;}
-.mini-card-title{
-  font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;
-  line-height:1.35;color:var(--text);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.mini-card-meta{font-size:0.68rem;color:var(--text3);margin-top:6px;}
 
 /* ═══ NEWSLETTER ═══ */
 .nl-section{
@@ -731,6 +693,102 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
 }
 .mobile-drawer a:hover,.mobile-drawer a.active{color:var(--text);background:var(--surface);}
 
+/* ═══ WHATSAPP FLOATING BUTTON ═══ */
+.wa-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9998;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.5);
+  text-decoration: none;
+  border: none;
+  outline: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25D366;
+  animation: wa-pulse 2.4s ease-out infinite;
+  z-index: -1;
+}
+@keyframes wa-pulse {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  70%  { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.65);
+}
+.wa-float:active {
+  transform: scale(0.95);
+}
+.wa-float svg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.wa-tooltip {
+  position: fixed;
+  bottom: 42px;
+  right: 96px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 9997;
+}
+.wa-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: var(--border2);
+  border-right: none;
+}
+.wa-float:hover + .wa-tooltip,
+.wa-float:focus + .wa-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* Keep toast above WA button on mobile so they don't overlap */
+@media (max-width: 768px) {
+  .wa-float {
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+  }
+  .wa-tooltip { display: none; }
+  /* Shift toast up so it clears the button */
+  .toast { bottom: 86px; right: 16px; }
+}
+
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:1024px){
   .blog-layout{grid-template-columns:1fr;}
@@ -739,8 +797,6 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
   .art-layout{grid-template-columns:1fr;padding:40px 24px;}
   .art-sidebar{display:none;}
   .about-numbers{grid-template-columns:repeat(2,1fr);}
-  .mag-row{grid-template-columns:1fr;}
-  .mag-side{flex-direction:row;}
 }
 @media(max-width:768px){
   nav{padding:0 18px;}
@@ -773,11 +829,11 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
 </head>
 <body>
 
-<div class="reading-progress" id="rdProgress" style="display:none" aria-hidden="true"><div class="reading-bar" id="rdBar"></div></div>
+<div class="reading-progress" id="rdProgress" style="display:none"><div class="reading-bar" id="rdBar"></div></div>
 
 <!-- NAV -->
-<nav role="navigation" aria-label="Main navigation">
-  <div class="nav-logo" onclick="goPage('home')"><span class="logo-em">Ink</span><span class="logo-plain">well</span></div>
+<nav>
+  <div class="nav-logo" onclick="goPage('home')"><em>Ink</em><span>well</span></div>
   <ul class="nav-links">
     <li><a onclick="goPage('home')" id="nl-home" class="active">Home</a></li>
     <li><a onclick="goPage('blog')" id="nl-blog">Blog</a></li>
@@ -787,13 +843,13 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
     <li><a onclick="goPage('contact')" id="nl-contact">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <button type="button" class="nav-search-btn" onclick="goPage('blog');setTimeout(()=>document.getElementById('mainSearch').focus(),300)">🔍 Search articles</button>
-    <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
-    <button type="button" class="nav-subscribe" onclick="goPage('contact')">Subscribe Free</button>
-    <button type="button" class="hamburger" onclick="toggleDrawer()">☰</button>
+    <button class="nav-search-btn" onclick="goPage('blog');setTimeout(()=>document.getElementById('mainSearch').focus(),300)">🔍 Search articles</button>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="nav-subscribe" onclick="goPage('contact')">Subscribe Free</button>
+    <button class="hamburger" onclick="toggleDrawer()">☰</button>
   </div>
 </nav>
-<div class="mobile-drawer" id="mDrawer" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+<div class="mobile-drawer" id="mDrawer">
   <a onclick="goPage('home');toggleDrawer()" id="md-home" class="active">🏠 Home</a>
   <a onclick="goPage('blog');toggleDrawer()" id="md-blog">📝 Blog</a>
   <a onclick="goPage('categories');toggleDrawer()" id="md-categories">🏷️ Categories</a>
@@ -802,7 +858,6 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
   <a onclick="goPage('contact');toggleDrawer()" id="md-contact">📧 Contact</a>
 </div>
 
-<main id="main-content">
 <!-- ════════ HOME ════════ -->
 <div class="page active" id="page-home">
   <div class="hero">
@@ -815,8 +870,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
       </h1>
       <p class="hero-desc">A curated publication exploring technology, culture, design, science and the ideas quietly shaping how we live, work and think.</p>
       <div class="hero-cta">
-        <button type="button" class="btn-primary" onclick="goPage('blog')">Explore All Articles</button>
-        <button type="button" class="btn-secondary" onclick="goPage('about')">Our Mission →</button>
+        <button class="btn-primary" onclick="goPage('blog')">Explore All Articles</button>
+        <button class="btn-secondary" onclick="goPage('about')">Our Mission →</button>
       </div>
       <div class="hero-stats">
         <div><span class="hero-stat-num">240+</span><div class="hero-stat-label">Articles Published</div></div>
@@ -842,18 +897,18 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
     </div>
   </div>
 
-  <div class="ticker-wrap"><div class="ticker-inner" id="tickerInner" aria-hidden="true"></div></div>
+  <div class="ticker-wrap"><div class="ticker-inner" id="tickerInner"></div></div>
 
   <div class="cat-strip">
-    <button type="button" class="cat-btn active" onclick="homeFilter(this,'all')">All</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'technology')">Technology</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'culture')">Culture</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'design')">Design</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'science')">Science</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'business')">Business</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'travel')">Travel</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'wellness')">Wellness</button>
-    <button type="button" class="cat-btn" onclick="homeFilter(this,'food')">Food</button>
+    <button class="cat-btn active" onclick="homeFilter(this,'all')">All</button>
+    <button class="cat-btn" onclick="homeFilter(this,'technology')">Technology</button>
+    <button class="cat-btn" onclick="homeFilter(this,'culture')">Culture</button>
+    <button class="cat-btn" onclick="homeFilter(this,'design')">Design</button>
+    <button class="cat-btn" onclick="homeFilter(this,'science')">Science</button>
+    <button class="cat-btn" onclick="homeFilter(this,'business')">Business</button>
+    <button class="cat-btn" onclick="homeFilter(this,'travel')">Travel</button>
+    <button class="cat-btn" onclick="homeFilter(this,'wellness')">Wellness</button>
+    <button class="cat-btn" onclick="homeFilter(this,'food')">Food</button>
   </div>
 
   <div class="section" style="padding-bottom:0">
@@ -877,7 +932,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
         <p class="nl-desc">Join 48,000+ curious minds who receive our hand-picked articles every Tuesday morning. No spam. Unsubscribe anytime.</p>
         <div class="nl-form">
           <input class="nl-input" type="email" placeholder="your@email.com" id="nlEmail">
-          <button type="button" class="btn-primary" onclick="doSubscribe()">Subscribe Free</button>
+          <button class="btn-primary" onclick="doSubscribe()">Subscribe Free</button>
         </div>
       </div>
       <div class="nl-right">
@@ -896,20 +951,20 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
     <h1>The <em>Archive</em></h1>
     <p>Hundreds of articles across technology, culture, design, science, business, travel and more</p>
     <div class="search-wrap">
-      <input type="text" id="mainSearch" placeholder="Search articles, authors, topics…" aria-label="Search articles" oninput="doBlogSearch()">
+      <input type="text" id="mainSearch" placeholder="Search articles, authors, topics…" oninput="doBlogSearch()">
       <span class="s-icon">🔍</span>
     </div>
   </div>
   <div class="filter-row">
-    <button type="button" class="filter-chip active" onclick="setBlogFilter(this,'all')">All</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'technology')">Technology</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'culture')">Culture</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'design')">Design</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'science')">Science</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'business')">Business</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'travel')">Travel</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'wellness')">Wellness</button>
-    <button type="button" class="filter-chip" onclick="setBlogFilter(this,'food')">Food</button>
+    <button class="filter-chip active" onclick="setBlogFilter(this,'all')">All</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'technology')">Technology</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'culture')">Culture</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'design')">Design</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'science')">Science</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'business')">Business</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'travel')">Travel</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'wellness')">Wellness</button>
+    <button class="filter-chip" onclick="setBlogFilter(this,'food')">Food</button>
   </div>
   <div class="blog-main">
     <div class="blog-layout">
@@ -948,10 +1003,10 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
       <div class="art-tags" id="artTags"></div>
       <div class="share-row">
         <span class="share-label">Share</span>
-        <button type="button" class="share-btn" onclick="showToast('🔗 Link copied!','success')">🔗 Copy Link</button>
-        <button type="button" class="share-btn" onclick="showToast('Shared on 𝕏!')">𝕏 Twitter</button>
-        <button type="button" class="share-btn" onclick="showToast('Shared on LinkedIn!')">in LinkedIn</button>
-        <button type="button" class="share-btn" onclick="showToast('Saved! 🔖','success')">🔖 Save</button>
+        <button class="share-btn" onclick="showToast('🔗 Link copied!','success')">🔗 Copy Link</button>
+        <button class="share-btn" onclick="showToast('Shared on 𝕏!')">𝕏 Twitter</button>
+        <button class="share-btn" onclick="showToast('Shared on LinkedIn!')">in LinkedIn</button>
+        <button class="share-btn" onclick="showToast('Saved! 🔖','success')">🔖 Save</button>
       </div>
       <div class="author-card-art" id="artAuthorCard"></div>
       <div class="section-hd" style="margin-top:38px"><h2 class="section-title">Related <span>Articles</span></h2></div>
@@ -969,7 +1024,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
 <!-- ════════ CATEGORIES ════════ -->
 <div class="page" id="page-categories">
   <div class="cats-hd">
-    <h1>Explore by <span style="font-style:italic;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Category</span></h1>
+    <h1>Explore by <em style="font-style:italic;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Category</em></h1>
     <p>Browse our editorial verticals — each covering a rich world of ideas</p>
   </div>
   <div class="cats-grid" id="catsGrid"></div>
@@ -978,7 +1033,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
 <!-- ════════ AUTHORS LIST ════════ -->
 <div class="page" id="page-authors">
   <div class="authors-hd">
-    <h1>Meet the <span style="font-style:italic;background:linear-gradient(135deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Writers</span></h1>
+    <h1>Meet the <em style="font-style:italic;background:linear-gradient(135deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Writers</em></h1>
     <p>Our team of expert contributors — journalists, researchers, designers, and thinkers</p>
   </div>
   <div class="authors-grid" id="authorsGrid"></div>
@@ -1020,8 +1075,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
       <p class="about-p">We're a team of writers, editors, and thinkers who care deeply about the craft of storytelling and the power of ideas to shift culture.</p>
       <p class="about-p">Our niche sits at the crossroads of technology, culture, and design — the spaces where the future is being quietly and irreversibly shaped.</p>
       <div style="display:flex;gap:12px;margin-top:22px">
-        <button type="button" class="btn-primary" onclick="goPage('contact')">Write for Us</button>
-        <button type="button" class="btn-secondary" onclick="goPage('authors')">Meet the Team →</button>
+        <button class="btn-primary" onclick="goPage('contact')">Write for Us</button>
+        <button class="btn-secondary" onclick="goPage('authors')">Meet the Team →</button>
       </div>
     </div>
     <div class="about-right">
@@ -1079,22 +1134,21 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
         <select><option>Guest Post / Collaboration</option><option>Newsletter Subscription</option><option>Press / Media Enquiry</option><option>General Question</option><option>Report an Error</option></select>
       </div>
       <div class="fg"><label>Message</label><textarea placeholder="Tell us more…"></textarea></div>
-      <button type="button" class="submit-btn" onclick="doSubmit()">Send Message ✦</button>
+      <button class="submit-btn" onclick="doSubmit()">Send Message ✦</button>
     </div>
   </div>
 </div>
 
-</main>
 <footer>
   <div class="ft-top">
     <div class="ft-brand">
       <h2>Inkwell</h2>
       <p>A premium publication dedicated to long-form writing at the intersection of technology, culture, design and science.</p>
       <div class="ft-socials">
-        <button type="button" class="ft-social" onclick="showToast('Opening Twitter…')">𝕏</button>
-        <button type="button" class="ft-social" onclick="showToast('Opening LinkedIn…')">in</button>
-        <button type="button" class="ft-social" onclick="showToast('Opening Instagram…')">ig</button>
-        <button type="button" class="ft-social" onclick="showToast('Opening RSS…')">◉</button>
+        <button class="ft-social" onclick="showToast('Opening Twitter…')">𝕏</button>
+        <button class="ft-social" onclick="showToast('Opening LinkedIn…')">in</button>
+        <button class="ft-social" onclick="showToast('Opening Instagram…')">ig</button>
+        <button class="ft-social" onclick="showToast('Opening RSS…')">◉</button>
       </div>
     </div>
     <div class="ft-col"><h4>Navigate</h4><ul>
@@ -1120,6 +1174,22 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
     <span>Crafted with care for curious minds everywhere ✦</span>
   </div>
 </footer>
+
+<!-- ════════ WHATSAPP FLOATING BUTTON ════════ -->
+<a
+  class="wa-float"
+  href="https://wa.me/917975843594"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp"
+>
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16 3C9.37 3 4 8.37 4 15c0 2.4.68 4.64 1.86 6.55L4 29l7.67-1.83A12.94 12.94 0 0016 28c6.63 0 12-5.37 12-12S22.63 3 16 3z" fill="white"/>
+    <path d="M22.5 19.5c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51H12.6c-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46s1.06 2.85 1.2 3.05c.15.2 2.08 3.18 5.04 4.46.7.3 1.25.48 1.68.61.7.22 1.34.19 1.85.12.56-.08 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z" fill="#25D366"/>
+  </svg>
+</a>
+<div class="wa-tooltip" aria-hidden="true">Chat with us on WhatsApp</div>
+<!-- ════════ END WHATSAPP ════════ -->
 
 <div class="toast" id="toastEl"></div>
 
@@ -1155,7 +1225,6 @@ const ARTICLES = [
   {id:17,cat:'Science',title:'Dark Matter, Dark Energy, and the Uncomfortable Possibility That Physics Is Broken',excerpt:'The standard model of physics has worked remarkably well for decades. But accumulating anomalies are forcing physicists to confront the uncomfortable possibility that something fundamental is wrong.',date:'Feb 20, 2026',read:'15 min',views:'14.9K views',author:3,tags:['Physics','Space','Science'],img:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80',featured:false},
   {id:18,cat:'Wellness',title:'Rethinking Burnout: Why Rest Is Not Enough and What Actually Works',excerpt:'Burnout has been medicalized, workshopped, and productized — but rates keep rising. A new understanding from occupational psychology suggests we have been solving the wrong problem.',date:'Feb 16, 2026',read:'10 min',views:'33.2K views',author:1,tags:['Burnout','Work','Psychology'],img:'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700&q=80',featured:false},
   {id:19,cat:'Food',title:'The Last Bakers: A Portrait of Traditional Bread-Making Before It Disappears',excerpt:'In a dozen countries, the ancient art of traditional bread-making is disappearing as industrial baking takes over. This is a portrait of the bakers still keeping the old ways alive.',date:'Feb 12, 2026',read:'9 min',views:'8.4K views',author:5,tags:['Food','Tradition','Culture'],img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700&q=80',featured:false},
-  // ═══ TWO NEW STORIES ═══
   {id:20,cat:'Technology',title:'The Sleep Stack: How Silicon Valley Turned Rest Into a Productivity Obsession',excerpt:'From $4,000 smart mattresses to AI-powered sleep coaches, the tech industry has quietly built a billion-dollar empire around optimizing something humans did perfectly well before spreadsheets existed.',date:'Apr 18, 2026',read:'9 min',views:'6.1K views',author:0,tags:['Wellness','Tech','Culture'],img:'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=700&q=80',featured:false},
   {id:21,cat:'Culture',title:'After the Algorithm: A New Generation of Readers Is Rediscovering Bookshops',excerpt:'Tired of recommendation engines that only show them what they already like, young readers are walking into independent bookstores with a radical request: just surprise me.',date:'Apr 16, 2026',read:'7 min',views:'9.4K views',author:1,tags:['Books','Culture','Retail'],img:'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=80',featured:false},
 ];
@@ -1261,7 +1330,6 @@ function initHome(){
   document.getElementById('tickerInner').innerHTML=topics.map(t=>`<span class="ticker-item">${t}</span>`).join('');
   const feat=ARTICLES.find(a=>a.featured)||ARTICLES[0];
   document.getElementById('homeBig').innerHTML=makeBigCard(feat,`openArticle(${feat.id})`);
-  // Show newest articles (including new ones) skipping featured
   const recent=ARTICLES.filter(a=>!a.featured).slice(0,6);
   document.getElementById('homeGrid').innerHTML=recent.map(a=>makeCard(a,`openArticle(${a.id})`)).join('');
 }
@@ -1327,7 +1395,7 @@ function openArticle(id){
     <div class="ac-info">
       <h3>${auth.name}</h3><div class="ac-role">${auth.role}</div>
       <div class="ac-bio">${auth.bio}</div>
-      <button type="button" class="ac-follow" onclick="openAuthorProfile(${auth.id})">View Full Profile →</button>
+      <button class="ac-follow" onclick="openAuthorProfile(${auth.id})">View Full Profile →</button>
     </div>`;
   const rel=ARTICLES.filter(x=>x.id!==id&&x.cat===a.cat).slice(0,3);
   const rel2=rel.length<3?[...rel,...ARTICLES.filter(x=>x.id!==id&&x.cat!==a.cat)].slice(0,3):rel;
@@ -1380,7 +1448,7 @@ function initAuthors(){
           <div class="apc-stat"><div class="apc-stat-n">${a.readers}</div><div class="apc-stat-l">Readers</div></div>
           <div class="apc-stat"><div class="apc-stat-n">${a.rating}★</div><div class="apc-stat-l">Rating</div></div>
         </div>
-        <button type="button" class="view-profile-btn">View Full Profile →</button>
+        <button class="view-profile-btn">View Full Profile →</button>
       </div>
     </div>`).join('');
 }
@@ -1396,8 +1464,8 @@ function openAuthorProfile(idx){
     <div class="apr-stat"><div class="apr-stat-n">${a.readers}</div><div class="apr-stat-l">Readers</div></div>
     <div class="apr-stat"><div class="apr-stat-n">${a.rating}★</div><div class="apr-stat-l">Rating</div></div>`;
   document.getElementById('aprSocials').innerHTML=
-    a.social.map(s=>`<button type="button" class="apr-social" onclick="showToast('Opening ${s}...')">${s}</button>`).join('')+
-    `<button type="button" class="follow-btn" onclick="showToast('Following ${a.name}! 🎉','success')">+ Follow</button>`;
+    a.social.map(s=>`<button class="apr-social" onclick="showToast('Opening ${s}...')">${s}</button>`).join('')+
+    `<button class="follow-btn" onclick="showToast('Following ${a.name}! 🎉','success')">+ Follow</button>`;
   const posts=ARTICLES.filter(x=>x.author===idx);
   document.getElementById('aprArticleCount').textContent=`${posts.length} articles`;
   document.getElementById('aprPostsGrid').innerHTML=posts.map(p=>makeCard(p,`openArticle(${p.id})`)).join('');
